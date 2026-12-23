@@ -24,6 +24,7 @@ export default defineConfig(() => {
           changeOrigin: true,
           secure: true,
           cookieDomainRewrite: '',
+          configure: (proxy) => proxy.on('proxyReq', (req) => req.setHeader('origin', 'https://dealbook.quatromine.com')),
         },
       },
     },
